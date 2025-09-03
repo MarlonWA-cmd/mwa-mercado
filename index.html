@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="MWA Mercado - Plataforma online de minimercado com frutas, alimentos não perecíveis, higiene e limpeza. Retirada no local e tele-entrega." />
+  <title>MWA Mercado</title>
+
+  <style>
+    /* ========= Base / Tema ========= */
+    :root{
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted:#475569;
+      --accent:#16a34a;      /* verde */
+      --accent-2:#0ea5e9;    /* azul */
+      --border:#e5e7eb;
+      --shadow: 0 6px 18px rgba(2,8,23,0.08);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0b1220;
+        --card:#0f172a;
+        --text:#e5e7eb;
+        --muted:#94a3b8;
+        --border:#1f2937;
+        --shadow: 0 6px 18px rgba(0,0,0,0.35);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text); background:linear-gradient(180deg, var(--bg), #ffffff 40%, var(--bg) 100%);
+    }
+    a{color:inherit; text-decoration:none}
+    img{display:block; width:100%; height:auto}
+
+    /* ========= Cabeçalho / Navegação ========= */
+    .skip{position:absolute; left:-9999px; top:auto}
+    .site-header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+      border-bottom:1px solid var(--border);
+    }
+    @media (prefers-color-scheme: dark){
+      .site-header{ background:rgba(15,23,42,0.75); }
+    }
+    .container{max-width:1100px; margin:auto; padding:0 16px}
+    .nav{
+      display:flex; align-items:center; gap:16px; justify-content:space-between; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px;
+    }
+    .brand-badge{
+  /* de tamanho fixo → para conteúdo com 3 letras */
+  height:36px;
+  min-width:48px;          /* cabe “MWA” com folga */
+  padding:0 10px;          /* espaço lateral */
+  border-radius:10px;
+  display:grid; place-items:center;
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:#fff; font-weight:900; letter-spacing:.5px;
+  box-shadow: var(--shadow);
+}
+
+    .menu{display:flex; gap:14px; flex-wrap:wrap}
+    .menu a{
+      padding:8px 12px; border-radius:999px; border:1px solid transparent;
+    }
+    .menu a:hover{border-color:var(--border); background:rgba(2,8,23,0.04)}
+
+    /* ========= Herói ========= */
+    .hero{ padding:36px 0 10px; }
+    .hero-card{
+      background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:22px; display:grid; gap:8px;
+    }
+    .hero h1{margin:0; font-size:clamp(22px, 3.2vw, 34px)}
+    .hero p{margin:0; color:var(--muted)}
+    .badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .badge{
+      font-size:13px; padding:6px 10px; border-radius:999px; border:1px dashed var(--border); color:var(--muted); background:transparent;
+    }
+
+    /* ========= Seções ========= */
+    section{padding:28px 0}
+    section h2{margin:4px 0 14px; font-size:clamp(18px, 2.6vw, 26px)}
+    .sub{color:var(--muted); margin-top:-6px; margin-bottom:14px}
+
+    /* ========= Grid de Produtos ========= */
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+      display:flex; flex-direction:column;
+      transition: transform .15s ease;
+    }
+    .card:hover{ transform: translateY(-3px) }
+    .frame{
+      aspect-ratio: 4 / 3; background:#f1f5f9; border-bottom:1px solid var(--border);
+    }
+    .content{padding:14px}
+    .title{margin:0 0 6px; font-weight:700}
+    .desc{margin:0; color:var(--muted); font-size:14px}
+    .price{
+      margin-top:10px; font-weight:800; color:var(--accent);
+      background:rgba(22,163,74,.08); border:1px solid rgba(22,163,74,.15); padding:6px 10px; border-radius:8px; display:inline-block;
+    }
+
+    /* ========= Serviços ========= */
+    .services{
+      display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    }
+    .svc{
+      background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:16px; display:flex; align-items:flex-start; gap:12px;
+    }
+    .tick{
+      width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; font-weight:900; box-shadow:var(--shadow)
+    }
+
+    /* ========= Contato / Rodapé ========= */
+    .contact{
+      background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:16px;
+    }
+    footer{
+      padding:26px 0; color:var(--muted); border-top:1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip" href="#inicio">Pular para o conteúdo</a>
+
+  <!-- ====== Cabeçalho / Menu ====== -->
+  <header class="site-header" aria-label="Cabeçalho e navegação do site">
+    <div class="container">
+      <nav class="nav" aria-label="Menu principal">
+        <div class="brand" aria-label="Marca">
+          <span class="brand-badge">MWA</span>
+          <span>MWA Mercado</span>
+        </div>
+        <div class="menu" role="navigation">
+          <a href="#inicio">Início</a>
+          <a href="#frutas">Frutas e Verduras</a>
+          <a href="#alimentos">Alimentos Não Perecíveis</a>
+          <a href="#higiene">Higiene e Limpeza</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- ====== Herói ====== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <h1>Seu minimercado online: simples, rápido e perto de você.</h1>
+          <p>Compre por categoria, escolha retirada no local ou tele-entrega e receba com praticidade.</p>
+          <div class="badges">
+            <span class="badge">HTML semântico</span>
+            <span class="badge">3 categorias • 6 produtos</span>
+            <span class="badge">Serviços: retirada • tele-entrega</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Frutas e Verduras ====== -->
+    <section id="frutas" aria-labelledby="titulo-frutas">
+      <div class="container">
+        <h2 id="titulo-frutas">Frutas e Verduras</h2>
+        <p class="sub">Seleção fresca para o dia a dia.</p>
+
+        <div class="grid">
+          <!-- Banana -->
+          <article class="card">
+            <figure class="frame">
+              <img src="imagens/banana.png" alt="Banana Nanica" loading="lazy" />
+            </figure>
+            <div class="content">
+              <h3 class="title">Banana Nanica</h3>
+              <p class="desc">Rica em potássio, ideal para lanches rápidos.</p>
+              <span class="price">R$ 5,99/kg</span>
+            </div>
+          </article>
+
+          <!-- Tomate -->
+          <article class="card">
+            <figure class="frame">
+              <img src="imagens/Tomate.png" alt="Tomate Italiano" loading="lazy" />
+            </figure>
+            <div class="content">
+              <h3 class="title">Tomate Italiano</h3>
+              <p class="desc">Perfeito para molhos e saladas frescas.</p>
+              <span class="price">R$ 7,49/kg</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Alimentos Não Perecíveis ====== -->
+    <section id="alimentos" aria-labelledby="titulo-alimentos">
+      <div class="container">
+        <h2 id="titulo-alimentos">Alimentos Não Perecíveis</h2>
+        <p class="sub">Dispensa completa com qualidade.</p>
+
+        <div class="grid">
+          <!-- Arroz -->
+          <article class="card">
+            <figure class="frame">
+              <img src="imagens/Arroz-branco-1kg.png" alt="Arroz Branco Tipo 1 — pacote de 1kg" loading="lazy" />
+            </figure>
+            <div class="content">
+              <h3 class="title">Arroz Branco Tipo 1 — 1kg</h3>
+              <p class="desc">Grãos selecionados, soltinho e saboroso.</p>
+              <span class="price">R$ 5,90</span>
+            </div>
+          </article>
+
+          <!-- Feijão -->
+          <article class="card">
+            <figure class="frame">
+              <img src="imagens/Feijao-carioca-1kg.png" alt="Feijão Carioca — pacote de 1kg" loading="lazy" />
+            </figure>
+            <div class="content">
+              <h3 class="title">Feijão Carioca — 1kg</h3>
+              <p class="desc">Fonte de fibras e proteínas para o dia a dia.</p>
+              <span class="price">R$ 8,90</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Higiene e Limpeza ====== -->
+    <section id="higiene" aria-labelledby="titulo-higiene">
+      <div class="container">
+        <h2 id="titulo-higiene">Higiene e Limpeza</h2>
+        <p class="sub">Casa limpa e cheirosa gastando pouco.</p>
+
+        <div class="grid">
+          <!-- Sabão em pó -->
+          <article class="card">
+            <figure class="frame">
+              <img src="imagens/Sabao-em-po-1kg.png" alt="Sabão em pó — pacote de 1kg" loading="lazy" />
+            </figure>
+            <div class="content">
+              <h3 class="title">Sabão em Pó — 1kg</h3>
+              <p class="desc">Remove manchas difíceis e cuida das roupas.</p>
+              <span class="price">R$ 9,99</span>
+            </div>
+          </article>
+
+          <!-- Detergente -->
+          <article class="card">
+            <figure class="frame">
+              <img src="imagens/Detergente-liquido.png" alt="Detergente líquido — frasco de 500ml" loading="lazy" />
+            </figure>
+            <div class="content">
+              <h3 class="title">Detergente Líquido — 500ml</h3>
+              <p class="desc">Limpeza eficiente e econômica para o dia a dia.</p>
+              <span class="price">R$ 2,49</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Serviços ====== -->
+    <section id="servicos" aria-labelledby="titulo-servicos">
+      <div class="container">
+        <h2 id="titulo-servicos">Serviços</h2>
+
+        <div class="services">
+          <div class="svc">
+            <div class="tick">✓</div>
+            <div>
+              <h3 class="title" style="margin:0 0 4px">Retirada no Local</h3>
+              <p class="desc" style="margin:0">Faça o pedido online e retire diretamente no balcão em horário combinado.</p>
+            </div>
+          </div>
+
+          <div class="svc">
+            <div class="tick">✓</div>
+            <div>
+              <h3 class="title" style="margin:0 0 4px">Tele-entrega</h3>
+              <p class="desc" style="margin:0">Entrega rápida na sua região com acompanhamento do status do pedido.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Contato ====== -->
+    <section id="contato" aria-labelledby="titulo-contato">
+      <div class="container">
+        <h2 id="titulo-contato">Contato</h2>
+        <div class="contact">
+          <p><strong>E-mail:</strong> contato@mwamercado.com</p>
+          <p><strong>Telefone/WhatsApp:</strong> (31) 99999-9999</p>
+          <p class="desc">Preços ilustrativos para fins acadêmicos.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== Rodapé ====== -->
+  <footer>
+    <div class="container">
+      <p>© 2025 MWA Mercado — Todos os direitos reservados.</p>
+      <p>Desenvolvido por <strong>Marlon Weldman de Araújo</strong> • Projeto “Fundamentos de Sistemas Web — Fase 1”.</p>
+    </div>
+  </footer>
+</body>
+</html>
